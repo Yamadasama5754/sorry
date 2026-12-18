@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>وردة الاعتذار</title>
+<meta name="claude:search" content="وردة ثلاثية الأبعاد متوهجة بجذعها وأوراقها، كل بتلة فيها مصنوعة من كلمات منفصلة تقرأ «آسف» (I'm sorry) بأكثر من مئة لغة، مرصوفة في أسطر تتبع انحناء البتلات. تبدأ كأساً مغلقاً ثم تتفتح بتلة بتلة، وتقترب الكاميرا وتدور بين الكلمات بينما تظهر فوقها كلمة آسف بعدة لغات ثم بكل اللغات. يمكن تدويرها بالسحب، والنقر مرتين للتقريب ومرتين للرجوع.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark}
+html,body{height:100%;margin:0;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#1c0a2a 0%,#0a0310 50%,#000 100%)}
+canvas{display:block;position:fixed;inset:0;touch-action:none}
+#cap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;transition:opacity .22s;pointer-events:none;padding:0 12px;text-align:center}
+#cp{font-size:clamp(26px,6.5vw,44px);font-weight:700;color:#ffd0ea;text-shadow:0 0 18px rgba(255,70,170,.8);unicode-bidi:plaintext}
+#cn{font-size:14px;letter-spacing:1px;color:#ff9fd0;opacity:.8;direction:ltr}
+</style>
+</head>
+<body>
+<div id="cap"><span id="cp"></span><small id="cn"></small></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const RAW=`Arabic|آسف
+Moroccan Darija|سمحلي
+Algerian Darija|سامحني
+Egyptian Arabic|أنا آسف
+Lebanese Arabic|آسف كتير
+English|I'm sorry
+Japanese|ごめんなさい
+Chinese (Mandarin)|对不起
+Korean|미안해
+French|Je suis désolé
+Spanish|Lo siento
+Portuguese|Desculpa
+Italian|Mi dispiace
+German|Es tut mir leid
+Dutch|Het spijt me
+Swedish|Förlåt
+Norwegian|Unnskyld
+Danish|Undskyld
+Finnish|Anteeksi
+Icelandic|Fyrirgefðu
+Russian|Прости
+Ukrainian|Вибач
+Belarusian|Прабач
+Polish|Przepraszam
+Czech|Omlouvám se
+Slovak|Ospravedlňujem sa
+Slovene|Oprosti
+Croatian|Oprosti
+Serbian|Извини
+Bulgarian|Съжалявам
+Macedonian|Жал ми е
+Greek|Συγγνώμη
+Turkish|Özür dilerim
+Hebrew|אני מצטער
+Persian|متاسفم
+Urdu|مجھے معاف کر دو
+Pashto|بخښنه غواړم
+Kurdish|Bibore
+Hindi|मुझे माफ़ करना
+Bengali|আমি দুঃখিত
+Punjabi|ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦੇ
+Gujarati|મને માફ કરો
+Marathi|मला माफ कर
+Tamil|என்னை மன்னித்துவிடு
+Telugu|నన్ను క్షమించు
+Kannada|ನನ್ನನ್ನು ಕ್ಷಮಿಸು
+Malayalam|എന്നോട് ക്ഷമിക്കൂ
+Sinhala|මට සමාවෙන්න
+Nepali|मलाई माफ गर्नुहोस्
+Odia|ମୋତେ କ୍ଷମା କର
+Assamese|মোক ক্ষমা কৰক
+Sindhi|مون کي معاف ڪر
+Sanskrit|क्षमस्व
+Dhivehi|މާފުކުރައްވާ
+Thai|ขอโทษ
+Lao|ຂໍໂທດ
+Khmer|សុំទោស
+Burmese|တောင်းပန်ပါတယ်
+Vietnamese|Xin lỗi
+Indonesian|Maafkan aku
+Malay|Maafkan saya
+Filipino|Patawad
+Javanese|Ngapunten
+Sundanese|Hampura
+Cebuano|Pasayloa ko
+Mongolian|Уучлаарай
+Tibetan|དགོངས་དག
+Uyghur|كەچۈرۈڭ
+Kazakh|Кешіріңіз
+Kyrgyz|Кечиргиле
+Uzbek|Kechirasiz
+Tajik|Бубахшед
+Turkmen|Bagyşlaň
+Tatar|Гафу итегез
+Azerbaijani|Bağışla
+Armenian|Ներեցեք
+Georgian|მაპატიე
+Hungarian|Sajnálom
+Romanian|Îmi pare rău
+Albanian|Më vjen keq
+Maltese|Jiddispjaċini
+Latin|Ignosce mihi
+Esperanto|Pardonu
+Toki Pona|mi pakala
+Irish|Tá brón orm
+Scottish Gaelic|Tha mi duilich
+Welsh|Mae'n ddrwg gen i
+Breton|Digarezit
+Basque|Barkatu
+Catalan|Ho sento
+Galician|Síntoo
+Corsican|Mi dispiace
+Estonian|Vabandust
+Latvian|Piedod
+Lithuanian|Atsiprašau
+Luxembourgish|Et deet mir leed
+Frisian|It spyt my
+Afrikaans|Ek is jammer
+Yiddish|איך בין מצטער
+Swahili|Samahani
+Amharic|ይቅርታ
+Hausa|Yi hakuri
+Yoruba|Má bínú
+Igbo|Ndo
+Zulu|Ngiyaxolisa
+Xhosa|Uxolo
+Sesotho|Ntshwarele
+Tswana|Intshwarele
+Shona|Ndine urombo
+Chichewa|Pepani
+Somali|Cafis
+Malagasy|Miala tsiny
+Wolof|Baal ma
+Lingala|Limbisa ngai
+Bambara|Hakɛto
+Kinyarwanda|Mbabarira
+Hawaiian|E kala mai
+Maori|Aroha mai
+Samoan|Fa'amalie atu
+Tongan|Fakamolemole
+Fijian|Au sivita
+Tok Pisin|Mi sori
+Haitian Creole|Padon
+Quechua|Pampachay
+Guarani|Eperdona che`;
+const L=RAW.split("\n").map(s=>{const i=s.indexOf("|");return[s.slice(0,i),s.slice(i+1)]}),N=L.length;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),lerp=(a,b,t)=>a+(b-a)*t,sm=x=>x*x*(3-2*x),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.03,100);let portrait=false;
+function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();portrait=innerWidth<innerHeight}
+addEventListener("resize",size);size();
+// ---- atlas: every phrase drawn once; each word on the rose is a separate quad that shows one cell ----
+const AW=4096,AH=1024,RH=76,ATL=document.createElement("canvas");ATL.width=AW;ATL.height=AH;
+let cells=[];{const g=ATL.getContext("2d"),f=s=>`800 ${s}px "Noto Sans","Segoe UI",system-ui,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#fff";
+for(let sc=1,tries=0;tries<8;tries++,sc*=.9){g.clearRect(0,0,AW,AH);cells=[];let x=0,y=0,ok=true;
+for(const[n,ph]of L){let fs=Math.round(52*sc);g.font=f(fs);let w=g.measureText(ph).width;while(w>520*sc&&fs>14){fs-=2;g.font=f(fs);w=g.measureText(ph).width}
+const cw=Math.ceil(w)+24;if(x+cw>AW){x=0;y+=RH}if(y+RH>AH){ok=false;break}g.fillText(ph,x+cw/2,y+40);cells.push({x,y,cw});x+=cw}
+if(ok)break}}
+const atlas=new THREE.CanvasTexture(ATL);atlas.anisotropy=4;
+const hash=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)},rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const H=.07,stemX=y=>.3*Math.sin(-y*1.3);
+// ---- petal definitions ----
+const pts=[],NP=44;
+for(let n=0;n<NP;n++){const f=n/(NP-1),j=hash(n)-.5;
+pts.push({f,phi:n*2.39996,Lp:.85+1.05*Math.pow(f,.85),W:(.62+.6*f)*1.25,rb:.08+.34*f,yb:-.34*f,ac0:lerp(.08,.4,f),ac1:lerp(.3,.9,f),ao0:lerp(.1,1.2,Math.pow(f,.8))+j*.14,ao1:lerp(.3,.6,f),ao2:lerp(.4,.7,f),del:(1-f)*.7,dur:.3,cup:.35,wo:.35*Math.pow(1-f,2),hue:.905+j*.03,g:false,o:0,ox:0})}
+for(let k=0;k<5;k++)pts.push({f:.5,phi:k*1.2566+.3,Lp:1,W:.4,rb:.2,yb:-.02,ac0:.3,ac1:.45,ao0:1.9,ao1:.35,ao2:0,del:-.25,dur:.4,cup:.2,wo:0,hue:.42,g:true,o:0,ox:0,leaf:true});
+[[.5,-.9],[3.64,-1.7],[.3,-2.5]].forEach(([phi,yb])=>pts.push({f:.5,phi,Lp:1.6,W:.6,rb:.06,yb,ac0:.9,ac1:0,ao0:.85,ao1:.35,ao2:.25,del:0,dur:.1,cup:.2,wo:0,hue:.42,g:true,o:1,st:true,ox:stemX(yb),leaf:true}));
+const hw=(p,s)=>{s=clamp(s,.001,1);return p.leaf?p.W*Math.pow(Math.sin(Math.PI*Math.pow(s,.75)),.8):p.W*Math.pow(s,.55)*Math.pow(Math.max(1-Math.pow(s,3.5),0),.45)};
+function CL(p,s,c){const o=p.o,K=8,ds=s/K;let rho=p.rb,y=p.yb;for(let i=0;i<K;i++){const m=(i+.5)*ds,a=lerp(p.ac0-p.ac1*m,p.ao0+p.ao1*m+p.ao2*m*m,o);rho+=p.Lp*ds*Math.sin(a);y+=p.Lp*ds*Math.cos(a)}c.rho=rho;c.y=y;c.al=lerp(p.ac0-p.ac1*s,p.ao0+p.ao1*s+p.ao2*s*s,o)}
+function LT(p,c,s,q,out){const o=p.o,rc=Math.max(c.rho,.02),ph=p.phi,x=q*hw(p,s),wr=lerp(1,p.wo,o),dl=clamp(x/Math.max(rc,.16+.2*p.f),-2.2,2.2),
+fx=rc*Math.cos(ph)-x*Math.sin(ph),fz=rc*Math.sin(ph)+x*Math.cos(ph),wx=rc*Math.cos(ph+dl),wz=rc*Math.sin(ph+dl),
+d=p.W*(p.cup*q*q*(.3+.7*o)+o*(.04*Math.sin(q*5+ph*3)*s*s+.09*q*q*Math.sin(s*8+ph*2)*s)),ca=Math.cos(c.al);
+return out.set(lerp(fx,wx,wr)-ca*Math.cos(ph)*d+p.ox,c.y+Math.sin(c.al)*d,lerp(fz,wz,wr)-ca*Math.sin(ph)*d)}
+// ---- lay out real words in rows that follow each petal ----
+const WHITE=new THREE.Color(1,.88,.96);
+function col(p,s,q){const e=Math.max(clamp((Math.abs(q)-.8)/.2,0,1),clamp((s-.92)/.08,0,1)),c=new THREE.Color();
+if(p.g)c.setHSL(p.hue+.02*hash(p.phi),.6,.45+.2*s);else c.setHSL(p.hue,.88,.4+.24*s+.08*p.f);
+c.lerp(WHITE,e*.5);return c.multiplyScalar(1+.4*e)}
+const rows=[],words=[];let order=[],oi=0;
+const shuffle=()=>{order=L.map((_,i)=>i);for(let i=N-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[order[i],order[j]]=[order[j],order[i]]}};shuffle();
+const next=()=>{if(oi>=N){shuffle();oi=0}return order[oi++]};
+const WH=.062,SC=WH/66,GAP=.014;
+pts.forEach(p=>{const ds=H/p.Lp,nR=Math.floor(.96/ds);for(let k=0;k<nR;k++){const s=.04+(k+.5)*ds,hv=hw(p,s),avail=2*hv*.92;if(avail<.2)continue;
+const row={p,s,w:[]};let x=0,miss=0;const list=[];
+while(miss<8){const ci=next(),w=cells[ci].cw*SC;if(x+w>avail){miss++;continue}list.push({ci,xl:x,w});x+=w+GAP;miss=0}
+if(!list.length)continue;const off=-avail/2+(avail-(x-GAP))/2;
+list.forEach(e=>{const q=-(off+e.xl+e.w/2)/hv,wd={p,row,q,ww:e.w,wh:WH,ci:e.ci,col:col(p,s,q),i:words.length};words.push(wd);row.w.push(wd)});rows.push(row)}});
+// stem: three crossing lines of words down an S-curve
+const stemStatic=[],mint=new THREE.Color().setHSL(.42,.55,.58),A=V(0,0,0),B=V(0,0,0),Cc=V(0,0,0),Xv=V(0,0,0),Yv=V(0,0,0),Nv=V(0,0,0);
+function setM(m,o,X,Y,Nn,P,ww,wh){m[o]=X.x*ww;m[o+1]=X.y*ww;m[o+2]=X.z*ww;m[o+3]=0;m[o+4]=Y.x*wh;m[o+5]=Y.y*wh;m[o+6]=Y.z*wh;m[o+7]=0;m[o+8]=Nn.x;m[o+9]=Nn.y;m[o+10]=Nn.z;m[o+11]=0;m[o+12]=P.x;m[o+13]=P.y;m[o+14]=P.z;m[o+15]=1}
+[0,1,2].forEach(k=>{const a=k*Math.PI/3,pd=V(Math.cos(a),0,Math.sin(a)),sw=.075,sc=sw/66,len=3.3;let arc=rnd()*.15;
+for(;;){const ci=next(),w=cells[ci].cw*sc;if(arc+w>len)break;const y=-.1-3.2*(arc+w/2)/len;A.set(stemX(y),y,0);
+Xv.set(stemX(y-.02)-stemX(y+.02),-.04,0).normalize();Yv.copy(pd).addScaledVector(Xv,-pd.dot(Xv)).normalize();Nv.crossVectors(Xv,Yv);
+const m=new Float32Array(16);setM(m,0,Xv,Yv,Nv,A,w,sw);const wd={p:{g:true},row:null,q:0,ci,col:mint,i:words.length,m};words.push(wd);stemStatic.push(wd);arc+=w+.02}});
+const M=words.length,planeG=new THREE.PlaneGeometry(1,1),rectA=new Float32Array(M*4),colA=new Float32Array(M*3);
+words.forEach(w=>{const c=cells[w.ci],i=w.i;rectA.set([c.x/AW,1-(c.y+71)/AH,(c.x+c.cw)/AW,1-(c.y+5)/AH],i*4);colA.set([w.col.r,w.col.g,w.col.b],i*3)});
+planeG.setAttribute("aRect",new THREE.InstancedBufferAttribute(rectA,4));planeG.setAttribute("aCol",new THREE.InstancedBufferAttribute(colA,3));
+const VS="attribute vec4 aRect;attribute vec3 aCol;varying vec2 vUv;varying vec4 vR;varying vec3 vC;varying vec3 vN;void main(){vUv=uv;vR=aRect;vC=aCol;mat4 mm=modelViewMatrix*instanceMatrix;vN=normalize((mm*vec4(0.,0.,1.,0.)).xyz);gl_Position=projectionMatrix*mm*vec4(position,1.);}";
+const FS="uniform sampler2D map;uniform float uT;varying vec2 vUv;varying vec4 vR;varying vec3 vC;varying vec3 vN;void main(){float ux=gl_FrontFacing?vUv.x:1.-vUv.x;vec2 t=vec2(mix(vR.x,vR.z,ux),mix(vR.y,vR.w,vUv.y));float a=smoothstep(.15,.6,texture2D(map,t).a*1.5);if(a<.04)discard;float l=.65+.35*abs(vN.z);float h=fract(sin(dot(vR.xy,vec2(12.9898,78.233)))*43758.5);float tw=.85+.3*sin(uT*3.+h*40.);vec3 c=mix(vC,vec3(1.,.9,.97),.45)*1.1*tw*l;gl_FragColor=vec4(c,a);}";
+const mat=new THREE.ShaderMaterial({uniforms:{map:{value:atlas},uT:{value:0}},vertexShader:VS,fragmentShader:FS,side:THREE.DoubleSide,transparent:true});
+const mesh=new THREE.InstancedMesh(planeG,mat,M);mesh.frustumCulled=false;mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);S.add(mesh);
+const IM=mesh.instanceMatrix.array;stemStatic.forEach(w=>IM.set(w.m,w.i*16));
+const c0={rho:0,y:0,al:0},c1={rho:0,y:0,al:0};
+function placeRow(row){const p=row.p,s=row.s;CL(p,s,c0);CL(p,s+.004,c1);
+for(const w of row.w){LT(p,c0,s,w.q,A);LT(p,c0,s,w.q-.01,B).sub(A);LT(p,c1,s+.004,w.q,Cc).sub(A);
+Xv.copy(B).normalize();Yv.copy(Cc);Yv.addScaledVector(Xv,-Yv.dot(Xv)).normalize();Nv.crossVectors(Xv,Yv);setM(IM,w.i*16,Xv,Yv,Nv,A,w.ww,w.wh)}}
+function updateAll(op){pts.forEach(p=>{p.o=p.st?1:sm(clamp((op-p.del)/p.dur,0,1))});rows.forEach(placeRow);mesh.instanceMatrix.needsUpdate=true}
+// ---- sparkles: stars + swirling dust ----
+function sprite(kind){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);
+if(kind){r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(.12,"rgba(255,220,245,.9)");r.addColorStop(.3,"rgba(255,160,220,.15)");r.addColorStop(1,"rgba(255,160,220,0)");g.fillStyle=r;g.fillRect(0,0,64,64);
+g.fillStyle="#fff";g.beginPath();g.moveTo(32,0);g.quadraticCurveTo(34,30,64,32);g.quadraticCurveTo(34,34,32,64);g.quadraticCurveTo(30,34,0,32);g.quadraticCurveTo(30,30,32,0);g.fill()}
+else{r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(.3,"rgba(255,200,235,.6)");r.addColorStop(1,"rgba(255,200,235,0)");g.fillStyle=r;g.fillRect(0,0,64,64)}
+return new THREE.CanvasTexture(c)}
+const starMats=[0,1].map(()=>new THREE.PointsMaterial({map:sprite(1),size:.42,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+starMats.forEach(m=>{const n=60,a=new Float32Array(n*3);for(let i=0;i<n;i++){const r=4+Math.random()*9,t=Math.random()*6.283;a.set([r*Math.cos(t),-4+Math.random()*9,r*Math.sin(t)],i*3)}
+const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(a,3));S.add(new THREE.Points(g,m))});
+const ND=700,dust=[],dpos=new Float32Array(ND*3),dg=new THREE.BufferGeometry();
+for(let i=0;i<ND;i++)dust.push({a:Math.random()*6.283,r:2.4+Math.random()*2.6,y:-2.2+Math.random()*4.2,w:(.15+Math.random()*.25)*(i%2?1:-1),ph:Math.random()*6.283,tilt:(Math.random()-.5)*1.2});
+dg.setAttribute("position",new THREE.BufferAttribute(dpos,3).setUsage(THREE.DynamicDrawUsage));
+S.add(new THREE.Points(dg,new THREE.PointsMaterial({map:sprite(0),size:.07,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.85})));
+// ---- camera ----
+const TOUR0=10.5,TOUR=7,st={az:.5,el:.12,d:4.6,t:V(0,.55,0)},g={az:.5,el:.12,d:4.6,t:V(0,.55,0)};let T=0,mode="auto",zoomed=false,lastO=-1,prev=performance.now(),lastIn=0,prof=null;
+const near=()=>portrait?.85:.7,ov=()=>portrait?13.5:8.5,intro=()=>portrait?7:4.6;
+function overview(){g.t.set(0,-.7,0);g.d=ov();g.el=.5}
+function profile(){const b=new Array(20).fill(-9);words.forEach(w=>{if(w.p.g)return;const x=IM[w.i*16+12],y=IM[w.i*16+13],z=IM[w.i*16+14],i=Math.floor(Math.hypot(x,z)/.15);if(i<20)b[i]=Math.max(b[i],y)});if(b[0]<-8)b[0]=.7;for(let i=1;i<20;i++)if(b[i]<-8)b[i]=b[i-1];return b}
+// ---- caption above: a few languages during the zoom, then every language ----
+const cap=document.getElementById("cap"),cp=document.getElementById("cp"),cn=document.getElementById("cn");
+const FEW=["Japanese","English","Spanish","German","French","Korean","Italian","Chinese (Mandarin)","Portuguese","Russian"].map(n=>L.findIndex(l=>l[0]===n));
+let capPh=0,capT=0,ci=0;
+function show(i){cap.style.opacity=0;setTimeout(()=>{cp.textContent=L[i][1];cn.textContent=L[i][0];cap.style.opacity=1},230)}
+function capTick(dt){const ph=T<TOUR0?0:T<TOUR0+TOUR?1:2;if(!ph)return;if(ph!==capPh){capPh=ph;capT=0;ci=0;show(ph===1?FEW[0]:0);return}
+capT+=dt;const iv=ph===1?.7:1;if(capT>iv){capT=0;ci++;show(ph===1?FEW[ci%FEW.length]:ci%N)}}
+function frame(now){const dt=Math.min((now-prev)/1000,.05);prev=now;T+=dt;mat.uniforms.uT.value=T;
+const op=sm(sm(clamp((T-2.5)/7,0,1)));if(op!==lastO){updateAll(op);lastO=op}
+if(mode==="auto"){if(T<TOUR0){const r=sm(clamp((T-2.5)/7,0,1));g.t.set(0,lerp(.55,-.7,r),0);g.d=lerp(intro(),ov(),r);g.el=lerp(.12,.5,r);g.az+=dt*.25}
+else{const c=T-TOUR0;if(c<TOUR){if(!prof)prof=profile();const p=c/TOUR,rh=2.3-2.1*p,th=2+4*p;g.t.set(rh*Math.cos(th),prof[clamp(Math.floor(rh/.15),0,19)]+.02,rh*Math.sin(th));g.az=st.az+wrap(th+Math.PI-st.az);g.el=1.0;g.d=near()}else{mode="free";zoomed=false;overview()}}}
+else if(!zoomed&&performance.now()-lastIn>2500)g.az+=dt*.18;
+const k=1-Math.exp(-dt*3.5);
+st.az+=(g.az-st.az)*k;st.el+=(g.el-st.el)*k;st.d+=(g.d-st.d)*k;st.t.lerp(g.t,k);
+C.position.set(st.t.x+st.d*Math.cos(st.el)*Math.cos(st.az),st.t.y+st.d*Math.sin(st.el),st.t.z+st.d*Math.cos(st.el)*Math.sin(st.az));C.lookAt(st.t);
+for(let i=0;i<ND;i++){const d=dust[i];d.a+=d.w*dt;const a=d.a;dpos[i*3]=d.r*Math.cos(a);dpos[i*3+1]=d.y+.5*Math.sin(a*2+d.ph)+d.tilt*Math.cos(a);dpos[i*3+2]=d.r*Math.sin(a)}
+dg.attributes.position.needsUpdate=true;starMats[0].opacity=.55+.45*Math.sin(T*2.1);starMats[1].opacity=.55+.45*Math.cos(T*2.1);
+capTick(dt);R.render(S,C);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+// ---- input ----
+const cv=R.domElement,ptr=new Map(),ray=new THREE.Raycaster();let pinch=0,down=null,lastTap={t:0,x:0,y:0};
+const free=()=>{if(mode==="auto"){zoomed=T>=TOUR0;mode="free"}lastIn=performance.now()};
+function toggle(x,y){free();if(zoomed){zoomed=false;overview();return}
+const r=cv.getBoundingClientRect();ray.setFromCamera({x:(x-r.left)/r.width*2-1,y:-((y-r.top)/r.height*2-1)},C);
+const h=ray.intersectObject(mesh)[0];zoomed=true;g.d=near();
+if(h){const o=h.instanceId*16;Yv.set(IM[o+4],IM[o+5],IM[o+6]).normalize();Nv.set(IM[o+8],IM[o+9],IM[o+10]);
+g.t.copy(h.point);g.el=clamp(Math.asin(clamp(Math.abs(Nv.y),0,1)),.15,1.3);
+const az=Math.abs(Yv.y)>.7?Math.atan2(Nv.z,Nv.x):Math.atan2(-Yv.z,-Yv.x);g.az=st.az+wrap(az-st.az)}
+else{g.t.set(0,.8,0);g.el=1.2}}
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});down={t:performance.now(),moved:0};if(ptr.size===2){const[a,b]=[...ptr.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+cv.addEventListener("pointermove",e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+if(down)down.moved+=Math.abs(dx)+Math.abs(dy);
+if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch){free();g.d=clamp(g.d*pinch/d,.3,18)}pinch=d;return}
+if(down&&down.moved>6){free();st.az-=dx*.006;st.el=clamp(st.el+dy*.006,-.3,1.5);g.az=st.az;g.el=st.el}});
+const up=e=>{ptr.delete(e.pointerId);pinch=0;lastIn=performance.now();
+if(down&&e.type==="pointerup"&&down.moved<8&&performance.now()-down.t<350){const n=performance.now();
+if(n-lastTap.t<350&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<35){toggle(e.clientX,e.clientY);lastTap.t=0}else lastTap={t:n,x:e.clientX,y:e.clientY}}
+if(!ptr.size)down=null};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",e=>{e.preventDefault();free();g.d=clamp(g.d*Math.exp(e.deltaY*.0012),.3,18)},{passive:false});
+</script>
+</body>
+</html>
